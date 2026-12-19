@@ -6,6 +6,7 @@ import org.junit.Assert.*
 class AnalyzerTest {
     private fun scan(s:String) = Analyzer.scan(s)
     @Test fun ordinary() = assertEquals(0, scan("Yarın kütüphanede buluşalım.").score)
+    @Test fun embeddedWords() = assertEquals(0, scan("Bankacılık modülü açılış toplantısı.").score)
     @Test fun capitalLetters() = assertTrue(scan("ŞİFRENİZİ GİRİN").score >= 60)
     @Test fun warning() = assertTrue(scan("Doğrulama kodunu kimseyle paylaşma.").score < 25)
     @Test fun request() = assertTrue(scan("SMS kodunu bana gönder").score >= 60)

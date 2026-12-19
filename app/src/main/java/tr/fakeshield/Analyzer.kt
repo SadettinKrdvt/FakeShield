@@ -31,8 +31,8 @@ object Analyzer {
         val clean = input.replace(invisible, "").lowercase(Locale.ROOT)
         val text = Normalizer.normalize(clean, Normalizer.Form.NFD)
             .replace(Regex("\\p{M}+"), "").replace('ı','i').replace(Regex("\\s+"), " ")
-        fun has(vararg words: String) = words.any { it in text }
-        if (has("hemen","acil","son sans","son uyari","dakika icinde","derhal","urgent","immediately"))
+        fun has(vararg words: String) = words.any { Regex("(?<![a-z])" + Regex.escape(it)).containsMatchIn(text) }
+        if (has("hemen","son sans","son uyari","dakika icinde","derhal","urgent","immediately") || Regex("""\bacil(?:en)?\b""").containsMatchIn(text))
             add("Zaman baskısı", 15, "Acele etmeden göndereni başka bir kanaldan doğrula.")
         if (has("askiya al","bloke","kapatilacak","icra takibi","hesabiniz kilit","suspended"))
             add("Tehdit veya hesap kısıtlaması", 25, "Kurumun uygulamasından hesap durumunu kontrol et.")
