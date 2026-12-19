@@ -46,7 +46,7 @@ object Analyzer {
             if (request) add("Gizli bilgi talebi", 65, "Parola, kart güvenlik kodu veya tek kullanımlık kod paylaşma.")
             else add("Hassas bilgi ifadesi", 10, "Bilgilendirme mesajları da bu ifadeleri içerebilir.")
         }
-        if (has("anydesk","teamviewer","uzaktan erisim",".apk"))
+        if (has("anydesk","teamviewer","uzaktan erisim") || ".apk" in text)
             add("Yazılım veya uzaktan erişim", 60, "Tanımadığın kişiye ekran erişimi verme, dosya yükleme.")
         val domains = linkedSetOf<String>()
         for (match in address.findAll(clean)) {
