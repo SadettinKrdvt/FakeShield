@@ -43,3 +43,13 @@ Taranan metin bellekte ekranlar arasında tutulur. Yeni tarama ile temizlenir. �
 ## Sunum
 
 [Jüri demosu ve değerlendirme planı](SUNUM.md)
+
+## Görselden QR taraması · 1.1
+
+[Örnek QR görselini](docs/qr-demo.png) telefona kaydet. **Tara → Görselden QR kodu oku** yoluyla seç. **Aktar** ile kodun içeriğini incele, ardından **Analiz et** düğmesine dokun. Örnekteki 192.0.2.1 belgeleme için ayrılmış bir adrestir. Beklenen sonuç 100 puan ve yüksek risk uyarısıdır.
+
+QR çözümleme ZXing Core 3.5.3 ile cihazda yapılır. Sistem dosya seçicisi yalnızca seçtiğin görsele erişim sağlar. Kamera izni gerekmez. Tek bir QR kodunun net göründüğü dosyalar kullan. Wi-Fi ayarları ve özel uygulama komutları gibi içerikler yalnızca metin olarak ele alınır. İçerik çalıştırılmaz.
+
+## Deneme APK’sı
+
+[Android derlemelerinden](https://github.com/SadettinKrdvt/FakeShield/actions/workflows/android.yml) başarılı bir çalıştırmayı aç. GitHub oturumu açıkken Artifacts bölümündeki FakeShield-debug arşivini indir ve içindeki APK’yı çıkar. Bu dosyalar süreli saklanır. Farklı derleme makinelerinin geliştirme anahtarları farklı olabilir. İmza uyuşmazlığı nedeniyle eski uygulamayı kaldırmak gerekirse cihazdaki kayıtlar da silinir.
