@@ -100,6 +100,42 @@ class MainActivity : Dashboard() {
         root.requestApplyInsets()
     }
 
+    private var reading = false
+
+    @Deprecated("Framework document picker")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != 41 || resultCode != RESULT_OK || reading) return
+        val uri = data?.data ?: return
+        reading = true
+        Toast.makeText(this, "QR kodu okunuyor…", Toast.LENGTH_SHORT).show()
+        kotlin.concurrent.thread {
+            val content = try {
+                QrReader.read(contentResolver, uri)
+            } catch (_: Exception) {
+                null
+            }
+            runOnUiThread {
+                reading = false
+                if (isDestroyed || isFinishing) return@runOnUiThread
+                if (content == null) {
+                    Toast.makeText(this, "QR okunamadı. Tek kod içeren net bir görsel seç.", Toast.LENGTH_LONG).show()
+                } else {
+                    AlertDialog.Builder(this)
+                        .setTitle("QR içeriği bulundu")
+                        .setMessage("Bağlantı açılmadı. Mevcut metin yerine QR içeriği tarama alanına aktarılsın mı?")
+                        .setNegativeButton("Vazgeç", null)
+                        .setPositiveButton("Aktar") { _, _ ->
+                            draft = content
+                            page = 0
+                            report = null
+                            render()
+                        }.show()
+                }
+            }
+        }
+    }
+
     private fun LinearLayout.entry() {
         label("Bu mesaj şüpheli mi?",26,white,true)
         label("Mesajı veya bağlantıyı yapıştır. Adresi açmadan risk işaretlerini incele.")
@@ -121,6 +157,19 @@ class MainActivity : Dashboard() {
             }
             editor=input
             addView(input,-1,-2)
+            button("Görselden QR kodu oku") {
+                if (!reading) {
+                    val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        type = "image/*"
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                    }
+                    try {
+                        startActivityForResult(pick, 41)
+                    } catch (_: android.content.ActivityNotFoundException) {
+                        Toast.makeText(this@MainActivity, "Dosya seçici bulunamadı.", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
             row {
                 button("Temizle") { input.setText("") }
                 button("Analiz et",true) {
